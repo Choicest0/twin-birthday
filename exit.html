@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cheers to 20! • Tammu Didi & Aadi Bhaiya 🥂</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="particles" class="particles"></div>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="music-btn" class="music-bar" onclick="toggleMusic()">🎵 Play: Dil Tu Jaan Tu</button>
+
+  <main class="container">
+    <div class="badge">✨ The Finale • Chapter 20 ✨</div>
+    <div style="font-size: 4.5rem; margin: 0.5rem 0;">🐧🎂🐧</div>
+    <h1>Here’s to Your 20s, Tammu Didi & Aadi Bhaiya!</h1>
+    <p>Thank you for being the best twin duo anyone could ever wish for. May every day of your 20th year bring new adventures, nonstop laughter, and endless happiness!</p>
+    
+    <div class="countdown" style="background: #fff0f5; border-color: #ff758f; color: #c9184a;">
+      💖 Happy 20th Birthday • January 4, 2027 💖
+    </div>
+
+    <button class="btn" onclick="burstConfetti()">Final Confetti Blast! 🎉</button>
+    <br>
+    <a href="index.html" class="btn btn-back">↺ Replay From Start</a>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Trigger celebration burst as soon as the exit page opens
+    window.addEventListener('load', () => setTimeout(burstConfetti, 300));
+  </script>
+</body>
+</html>
