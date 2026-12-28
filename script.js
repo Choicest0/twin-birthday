@@ -1,78 +1,30 @@
-// 1. Floating Ambient Sparkles
-const particleBox = document.getElementById('particles');
-if (particleBox) {
-  const icons = ['✨', '❄️', '💖', '🌸', '⭐'];
-  for (let i = 0; i < 18; i++) {
-    const el = document.createElement('span');
-    el.className = 'particle';
-    el.textContent = icons[i % icons.length];
-    el.style.left = Math.random() * 100 + 'vw';
-    el.style.animationDuration = (7 + Math.random() * 6) + 's';
-    el.style.animationDelay = (Math.random() * 5) + 's';
-    particleBox.appendChild(el);
-  }
-}
-
-// 2. Real Physics Confetti Cannon (Replaces plain emoji drops)
-const confettiCanvas = document.createElement('canvas');
-confettiCanvas.id = 'confetti-canvas';
-document.body.appendChild(confettiCanvas);
-const ctx = confettiCanvas.getContext('2d');
-let confettiPieces = [];
-
-function resizeCanvas() {
-  confettiCanvas.width = window.innerWidth;
-  confettiCanvas.height = window.innerHeight;
-}
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
+// 1. Load Real 3D Fluttering Paper Confetti Library
+const confettiScript = document.createElement('script');
+confettiScript.src = 'https://jsdelivr.net';
+document.head.appendChild(confettiScript);
 
 function burstConfetti() {
-  const colors = ['#ff4d6d', '#ffbe0b', '#00bbf9', '#00f5d4', '#9b5de5', '#ff758f'];
-  // Fire 110 paper ribbons from left and right bottom corners
-  for (let i = 0; i < 110; i++) {
-    const fromLeft = i % 2 === 0;
-    confettiPieces.push({
-      x: fromLeft ? 0 : confettiCanvas.width,
-      y: confettiCanvas.height * 0.75,
-      vx: fromLeft ? (4 + Math.random() * 9) : -(4 + Math.random() * 9),
-      vy: -(10 + Math.random() * 11),
-      size: 7 + Math.random() * 6,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      rotation: Math.random() * 360,
-      rotSpeed: (Math.random() - 0.5) * 12,
-      gravity: 0.32,
-      drag: 0.985,
-      opacity: 1
+  if (typeof confetti === 'function') {
+    // Left cannon
+    confetti({
+      particleCount: 65,
+      angle: 60,
+      spread: 60,
+      origin: { x: 0, y: 0.7 },
+      colors: ['#e6396b', '#ffb703', '#ff758f', '#8338ec', '#ffbe0b']
+    });
+    // Right cannon
+    confetti({
+      particleCount: 65,
+      angle: 120,
+      spread: 60,
+      origin: { x: 1, y: 0.7 },
+      colors: ['#e6396b', '#ffb703', '#ff758f', '#8338ec', '#ffbe0b']
     });
   }
 }
 
-function animateConfetti() {
-  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-  confettiPieces.forEach((p, idx) => {
-    p.vx *= p.drag;
-    p.vy += p.gravity;
-    p.x += p.vx;
-    p.y += p.vy;
-    p.rotation += p.rotSpeed;
-    if (p.y > confettiCanvas.height) p.opacity -= 0.04;
-
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate((p.rotation * Math.PI) / 180);
-    ctx.globalAlpha = Math.max(0, p.opacity);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-    ctx.restore();
-
-    if (p.opacity <= 0) confettiPieces.splice(idx, 1);
-  });
-  requestAnimationFrame(animateConfetti);
-}
-animateConfetti();
-
-// 3. Background Music ("Dil Tu Jaan Tu")
+// 2. Background Music ("Dil Tu Jaan Tu")
 const audio = document.getElementById('bg-music');
 const musicBtn = document.getElementById('music-btn');
 
@@ -82,9 +34,9 @@ if (audio && musicBtn) {
     const savedTime = parseFloat(sessionStorage.getItem('musicTime') || '0');
     audio.currentTime = savedTime;
     audio.play().then(() => {
-      musicBtn.textContent = '🔊 Dil Tu Jaan Tu (Playing)';
+      musicBtn.textContent = '🔊 Dil Tu Jaan Tu';
     }).catch(() => {
-      musicBtn.textContent = '▶️ Tap to Resume Song';
+      musicBtn.textContent = '▶️ Tap to Play Song';
     });
   }
   setInterval(() => {
@@ -97,14 +49,14 @@ function toggleMusic() {
   if (audio.paused) {
     audio.play().then(() => {
       sessionStorage.setItem('musicPlaying', 'true');
-      musicBtn.textContent = '🔊 Dil Tu Jaan Tu (Playing)';
+      musicBtn.textContent = '🔊 Dil Tu Jaan Tu';
     }).catch(() => {
       alert('Make sure your audio file in GitHub is named "song.mp3" (all lowercase).');
     });
   } else {
     audio.pause();
     sessionStorage.setItem('musicPlaying', 'false');
-    musicBtn.textContent = '🔇 Dil Tu Jaan Tu (Paused)';
+    musicBtn.textContent = '🔇 Music Paused';
   }
 }
 
@@ -112,15 +64,15 @@ function startMusicAndEnter() {
   if (audio) {
     audio.play().then(() => {
       sessionStorage.setItem('musicPlaying', 'true');
-      musicBtn.textContent = '🔊 Dil Tu Jaan Tu (Playing)';
+      musicBtn.textContent = '🔊 Dil Tu Jaan Tu';
     }).catch(() => {});
   }
   document.getElementById('welcome-box').style.display = 'none';
   document.getElementById('hub-box').style.display = 'block';
-  burstConfetti();
+  setTimeout(burstConfetti, 150);
 }
 
-// 4. Countdown to January 4, 2027
+// 3. Countdown to January 4, 2027
 const countdownEl = document.getElementById('countdown');
 if (countdownEl) {
   function updateClock() {
@@ -144,10 +96,10 @@ if (countdownEl) {
   setInterval(updateClock, 60000);
 }
 
-// 5. Word-by-Word Self-Writing Letter
+// 4. Word-by-Word Self-Writing Letter
 const typedEl = document.getElementById('typed-letter');
 if (typedEl) {
-  const fullLetter = "Dear Tammu Didi & Aadi Bhaiya, Happy 20th Birthday! 🎉 Turning 20 together on January 4 is such a huge milestone, and I feel so lucky to have the coolest twin duo as my older sister and brother. Thank you both for always guiding me, making me laugh endlessly, and having my back no matter what. May your 20s bring huge success, nonstop happiness, and every dream you wish for. Love you both forever! ❤️";
+  const fullLetter = "Dear Tammu Didi & Aadi Bhaiya, Happy 20th Birthday! Turning 20 together on January 4 is such a huge milestone, and I feel so lucky to have the coolest twin duo as my older sister and brother. Thank you both for always guiding me, making me laugh endlessly, and having my back no matter what. May your 20s bring huge success, nonstop happiness, and every dream you wish for. Love you both forever! ❤️";
   const words = fullLetter.split(' ');
   let idx = 0;
 
