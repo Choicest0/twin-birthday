@@ -18,13 +18,17 @@ const audio = document.getElementById('bg-music');
 const musicBtn = document.getElementById('music-btn');
 
 if (audio && musicBtn) {
-  // Resume playback across pages if user already started music
+  audio.volume = 0.85;
+
+  // Attempt to resume playback if user started music on previous page
   if (sessionStorage.getItem('musicPlaying') === 'true') {
     const savedTime = parseFloat(sessionStorage.getItem('musicTime') || '0');
     audio.currentTime = savedTime;
     audio.play().then(() => {
       musicBtn.textContent = '🔊 Dil Tu Jaan Tu (Playing)';
-    }).catch(() => {});
+    }).catch(() => {
+      musicBtn.textContent = '▶️ Tap to Resume Song';
+    });
   }
 
   setInterval(() => {
@@ -40,8 +44,8 @@ function toggleMusic() {
     audio.play().then(() => {
       sessionStorage.setItem('musicPlaying', 'true');
       musicBtn.textContent = '🔊 Dil Tu Jaan Tu (Playing)';
-    }).catch(() => {
-      alert('Upload song.mp3 to your GitHub repository to hear the song!');
+    }).catch((err) => {
+      alert('Audio could not play. Check that your file in GitHub is named exactly "song.mp3" (all lowercase) and is a valid MP3 file.');
     });
   } else {
     audio.pause();
@@ -86,7 +90,7 @@ if (countdownEl) {
   setInterval(updateClock, 60000);
 }
 
-// 4. Word-by-Word Self-Writing Letter (Runs on letter.html)
+// 4. Word-by-Word Self-Writing Letter + Reveal Exit Button
 const typedEl = document.getElementById('typed-letter');
 if (typedEl) {
   const fullLetter = "Dear Tammu Didi & Aadi Bhaiya, Happy 20th Birthday! 🎉 Turning 20 together on January 4 is such a huge milestone, and I feel so lucky to have the coolest twin duo as my older sister and brother. Thank you both for always guiding me, making me laugh endlessly, and having my back no matter what. May your 20s bring huge success, nonstop happiness, and every dream you wish for. Love you both forever! ❤️";
@@ -100,6 +104,8 @@ if (typedEl) {
     } else {
       clearInterval(writer);
       burstConfetti();
+      const doneBox = document.getElementById('letter-done-actions');
+      if (doneBox) doneBox.style.display = 'block';
     }
   }, 170);
 }
@@ -127,3 +133,4 @@ function burstConfetti() {
     setTimeout(() => drop.remove(), 1700);
   }
 }
+
