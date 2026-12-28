@@ -3,231 +3,56 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Happy 20th Birthday, Tammu Didi & Aadi Bhaiya! 🐧🐧</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh; display: grid; place-items: center;
-      font-family: 'Comic Sans MS', 'Chalkboard SE', system-ui, sans-serif;
-      background: linear-gradient(180deg, #dff4ff 0%, #f5fbff 60%, #ffffff 100%);
-      color: #1d3557; overflow-x: hidden; padding: 1rem;
-    }
-    .music-bar {
-      position: fixed; top: 14px; right: 14px; z-index: 1000;
-      background: #ffffff; border: 2px solid #bde0fe; border-radius: 999px;
-      padding: 0.45rem 0.9rem; font-size: 0.85rem; font-weight: bold;
-      color: #0077b6; cursor: pointer; box-shadow: 0 6px 16px rgba(29, 53, 87, 0.12);
-    }
-    .card {
-      display: none; max-width: 420px; width: 100%; background: #ffffff;
-      border: 4px solid #bde0fe; border-radius: 32px; padding: 2rem 1.5rem;
-      text-align: center; box-shadow: 0 18px 40px rgba(29, 53, 87, 0.1);
-      animation: bounceIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .card.active { display: block; }
-    @keyframes bounceIn {
-      from { opacity: 0; transform: scale(0.85) translateY(15px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .badge {
-      display: inline-block; background: #e0f4ff; color: #0077b6;
-      font-size: 0.85rem; font-weight: bold; padding: 0.35rem 0.9rem;
-      border-radius: 999px; margin-bottom: 0.75rem;
-    }
-    .penguins {
-      font-size: 4.5rem; display: inline-block; cursor: pointer;
-      animation: waddle 1.8s infinite ease-in-out; user-select: none;
-    }
-    @keyframes waddle {
-      0%, 100% { transform: rotate(-5deg); }
-      50% { transform: rotate(5deg); }
-    }
-    h1 { font-size: 1.5rem; color: #0077b6; margin: 0.6rem 0; }
-    p { font-size: 0.98rem; line-height: 1.5; color: #457b9d; margin-bottom: 1.2rem; }
-    .countdown-box {
-      background: #f0f9ff; border: 2px solid #bde0fe; border-radius: 16px;
-      padding: 0.65rem; margin-bottom: 1.25rem; font-size: 0.9rem;
-      font-weight: bold; color: #0077b6;
-    }
-    .btn {
-      background: #ff758f; color: #fff; border: none; border-radius: 999px;
-      padding: 0.85rem 1.75rem; font-size: 1rem; font-weight: bold;
-      cursor: pointer; box-shadow: 0 6px 0 #d9536f; transition: 0.1s;
-    }
-    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d9536f; }
-    .treats { display: flex; justify-content: center; gap: 0.6rem; margin: 1.25rem 0; }
-    .treat {
-      font-size: 2.1rem; background: #e0f4ff; padding: 0.55rem;
-      border-radius: 16px; cursor: pointer; transition: 0.2s;
-    }
-    .treat.eaten { transform: scale(0); opacity: 0; pointer-events: none; }
-    .coupons { display: grid; gap: 0.75rem; margin-bottom: 1.25rem; }
-    .coupon {
-      background: #f0f9ff; border: 2px dashed #48cae4; border-radius: 16px;
-      padding: 0.95rem; cursor: pointer; font-weight: bold; color: #0077b6;
-      transition: 0.25s; font-size: 0.95rem;
-    }
-    .coupon.open { background: #fff0f5; border-color: #ff758f; color: #c9184a; }
-    #yt-player { position: fixed; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; }
-  </style>
+  <title>Happy 20th Birthday, Tammu Didi & Aadi Bhaiya! 🐧🐧🐧</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="particles" class="particles"></div>
 
-  <!-- Floating Music Control -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
   <button id="music-btn" class="music-bar" onclick="toggleMusic()">🎵 Play: Dil Tu Jaan Tu</button>
-  <div id="yt-player"></div>
 
-  <!-- SCREEN 1: TWIN ARCTIC DELIVERY -->
-  <div id="step1" class="card active">
-    <div class="badge">❄️ Jan 4 • Twin Edition • Chapter 20 ❄️</div>
-    <br>
-    <div class="penguins" onclick="startExperience()">🐧💌🐧</div>
-    <h1>Double Trouble turns 20!</h1>
-    <p>Twin penguins Pip & Pop traveled all the way from the South Pole with a special <strong>20th birthday</strong> surprise for <strong>Tammu Didi & Aadi Bhaiya</strong>!</p>
-    <div id="countdown" class="countdown-box">Loading countdown to Jan 4...</div>
-    <button class="btn" onclick="startExperience()">Open Twin Envelope 🎵</button>
-  </div>
-
-  <!-- SCREEN 2: FEED THE TWIN PENGUINS -->
-  <div id="step2" class="card">
-    <div class="penguins" id="hungry-penguins">🐧🐧</div>
-    <h1>Pip & Pop are hungry!</h1>
-    <p>Tap all 4 fish snacks (2 for Tammu didi's penguin, 2 for Aadi bhaiya's) to unlock your 20th birthday card:</p>
-    <div class="treats">
-      <div class="treat" onclick="feedPenguin(this)">🐟</div>
-      <div class="treat" onclick="feedPenguin(this)">🐟</div>
-      <div class="treat" onclick="feedPenguin(this)">🐟</div>
-      <div class="treat" onclick="feedPenguin(this)">🐟</div>
-    </div>
-    <p id="feed-status"><small>4 snacks left!</small></p>
-  </div>
-
-  <!-- SCREEN 3: TWIN 20TH BIRTHDAY CARD & GIFTS -->
-  <div id="step3" class="card">
-    <div class="badge">✨ Welcome to Your 20s! ✨</div>
-    <div class="penguins">🐧🎂🐧</div>
+  <!-- Step 1: Greeting Card Intro -->
+  <main id="welcome-box" class="container">
+    <div class="badge">❄️ January 4 • Twin Chapter 20 ❄️</div>
+    <div style="font-size: 4.5rem; margin: 0.4rem 0;">🎂💌🎂</div>
     <h1>Happy 20th Birthday, Tammu Didi & Aadi Bhaiya!</h1>
-    <p>To the coolest twin duo—Tamanna didi & Adarsh bhaiya—wishing you both an amazing 20th year! Tap each ice block to crack open your birthday surprises:</p>
-    <div class="coupons">
-      <div class="coupon" onclick="crackIce(this, '☕ Momos & Coffee Treat for Both of You!')">🧊 Tap to Crack Ice #1</div>
-      <div class="coupon" onclick="crackIce(this, '🎂 Double 20th Birthday Cake & Party Pass')">🧊 Tap to Crack Ice #2</div>
-      <div class="coupon" onclick="crackIce(this, '💖 Best Didi & Bhaiya Duo Forever • Cheers to 20!')">🧊 Tap to Crack Ice #3</div>
+    <p>I made a special little website just for <strong>Tamanna Uniyal</strong> & <strong>Adarsh Uniyal</strong> to celebrate both of you turning 20!</p>
+    <div id="countdown" class="countdown">Loading countdown to Jan 4...</div>
+    <button class="btn" onclick="startMusicAndEnter()">Open Your Surprise 🎵</button>
+  </main>
+
+  <!-- Step 2: 3 Standing Penguins Hub -->
+  <section id="hub-box" class="container" style="display: none;">
+    <div class="badge">✨ Tap Any Penguin Below ✨</div>
+    <h1>Three Surprises For You!</h1>
+    <p>Each penguin is holding a different birthday page for <strong>Tammu Didi</strong> & <strong>Aadi Bhaiya</strong>:</p>
+
+    <div class="penguin-stage">
+      <a href="memories.html" class="penguin-box">
+        <span class="penguin-sprite">🐧📸</span>
+        <span class="penguin-title">Our Photos</span>
+        <span class="penguin-pill">Page 1</span>
+      </a>
+
+      <a href="favorites.html" class="penguin-box">
+        <span class="penguin-sprite">🐧🎁</span>
+        <span class="penguin-title">Favorites</span>
+        <span class="penguin-pill">Page 2</span>
+      </a>
+
+      <a href="letter.html" class="penguin-box">
+        <span class="penguin-sprite">🐧💌</span>
+        <span class="penguin-title">The Letter</span>
+        <span class="penguin-pill">Page 3</span>
+      </a>
     </div>
-    <button class="btn" onclick="snowConfetti()">Celebrate Twin 20th! 🎉</button>
-  </div>
 
-  <script src="https://youtube.com"></script>
-  <script>
-    let snacksLeft = 4;
-    let player;
-    let isPlaying = false;
+    <button class="btn" onclick="burstConfetti()">Celebrate Twin 20th! 🎉</button>
+  </section>
 
-    // Load "Dil Tu Jaan Tu" (Gurnazar) YouTube background audio
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('yt-player', {
-        videoId: 'kyjg5kX4pT0',
-        playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: 'kyjg5kX4pT0' },
-        events: {
-          onStateChange: (e) => {
-            const btn = document.getElementById('music-btn');
-            if (e.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              btn.textContent = '🔊 Dil Tu Jaan Tu (Pause)';
-            } else {
-              isPlaying = false;
-              btn.textContent = '🔇 Dil Tu Jaan Tu (Play)';
-            }
-          }
-        }
-      });
-    }
-
-    function toggleMusic() {
-      if (!player || !player.playVideo) return;
-      if (isPlaying) {
-        player.pauseVideo();
-      } else {
-        player.playVideo();
-      }
-    }
-
-    function startExperience() {
-      if (player && player.playVideo) {
-        player.playVideo();
-      }
-      goTo(2);
-    }
-
-    function updateCountdown() {
-      const target = new Date('2027-01-04T00:00:00');
-      const now = new Date();
-      const box = document.getElementById('countdown');
-
-      if (now.getMonth() === 0 && now.getDate() === 4) {
-        box.textContent = "🎂 It's January 4! Happy 20th Tammu Didi & Aadi Bhaiya! 🎂";
-        return;
-      }
-
-      const diff = target - now;
-      if (diff <= 0) {
-        box.textContent = "🎉 Celebrating Tammu Didi & Aadi Bhaiya's 20th! 🎉";
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      box.textContent = `⏳ ${days}d ${hours}h ${mins}m until January 4!`;
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 60000);
-
-    function goTo(step) {
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-      document.getElementById('step' + step).classList.add('active');
-    }
-
-    function feedPenguin(el) {
-      if (el.classList.contains('eaten')) return;
-      el.classList.add('eaten');
-      snacksLeft--;
-      const pengs = document.getElementById('hungry-penguins');
-      pengs.textContent = '🐧💕🐧';
-      setTimeout(() => pengs.textContent = '🐧🐧', 400);
-
-      if (snacksLeft > 0) {
-        document.getElementById('feed-status').innerHTML = `<small>${snacksLeft} snack(s) left!</small>`;
-      } else {
-        document.getElementById('feed-status').innerHTML = `<small>Yum! Unlocking your twin card...</small>`;
-        snowConfetti();
-        setTimeout(() => goTo(3), 900);
-      }
-    }
-
-    function crackIce(el, prize) {
-      el.classList.add('open');
-      el.textContent = prize;
-      snowConfetti();
-    }
-
-    function snowConfetti() {
-      const icons = ['❄️', '🐧', '🎂', '2️⃣0️⃣', '✨'];
-      for (let i = 0; i < 36; i++) {
-        const drop = document.createElement('span');
-        drop.textContent = icons[i % icons.length];
-        Object.assign(drop.style, {
-          position: 'fixed', left: Math.random() * 100 + 'vw', top: '-25px',
-          fontSize: '22px', pointerEvents: 'none', zIndex: 999,
-          transition: 'transform 1.6s ease-out, opacity 1.6s ease-out'
-        });
-        document.body.appendChild(drop);
-        requestAnimationFrame(() => {
-          drop.style.transform = `translateY(${window.innerHeight + 60}px) rotate(${Math.random() * 360}deg)`;
-          drop.style.opacity = '0';
-        });
-        setTimeout(() => drop.remove(), 1700);
-      }
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
