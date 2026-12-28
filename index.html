@@ -3,54 +3,59 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Happy 20th Birthday, Tammu Didi & Aadi Bhaiya! 🐧🐧🐧</title>
+  <title>Happy 20th Birthday, Tammu Didi & Aadi Bhaiya!</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="particles" class="particles"></div>
-
   <audio id="bg-music" loop preload="auto">
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
   <button id="music-btn" class="music-bar" onclick="toggleMusic()">🎵 Play: Dil Tu Jaan Tu</button>
 
-  <!-- Step 1: Greeting Card Intro -->
+  <!-- Step 1: Aesthetic Scrapbook Intro -->
   <main id="welcome-box" class="container">
-    <div class="badge">❄️ January 4 • Twin Chapter 20 ❄️</div>
-    <div style="font-size: 4.5rem; margin: 0.4rem 0;">🎂💌🎂</div>
+    <!-- Custom Corner Stickers -->
+    <img class="sticker-top-left" src="https://zobj.net" alt="Sparkle sticker" />
+    <img class="sticker-top-right" src="https://zobj.net" alt="Party sticker" />
+
+    <div class="badge">January 4 • Twin Chapter 20</div>
+    <img src="https://zobj.net" alt="Birthday Cake Sticker" style="width: 92px; height: 92px; margin: 0.4rem auto; display: block; filter: drop-shadow(0 10px 16px rgba(230,57,107,0.22));" />
     <h1>Happy 20th Birthday, Tammu Didi & Aadi Bhaiya!</h1>
-    <p>I made a special little website just for <strong>Tamanna Uniyal</strong> & <strong>Adarsh Uniyal</strong> to celebrate both of you turning 20!</p>
+    <p>A personalized keepsake made just for <strong>Tamanna Uniyal</strong> & <strong>Adarsh Uniyal</strong> to celebrate both of you turning 20.</p>
     <div id="countdown" class="countdown">Loading countdown to Jan 4...</div>
-    <button class="btn" onclick="startMusicAndEnter()">Open Your Surprise 🎵</button>
+    <button class="btn" onclick="startMusicAndEnter()">Open Your Surprise ✨</button>
   </main>
 
-  <!-- Step 2: 3 Standing Penguins Hub -->
+  <!-- Step 2: 3 Illustrated Penguin Stickers Hub -->
   <section id="hub-box" class="container" style="display: none;">
-    <div class="badge">✨ Tap Any Penguin Below ✨</div>
-    <h1>Three Surprises For You!</h1>
-    <p>Each penguin is holding a different birthday page for <strong>Tammu Didi</strong> & <strong>Aadi Bhaiya</strong>:</p>
+    <img class="sticker-top-left" src="https://zobj.net" alt="Crown sticker" />
+    <img class="sticker-top-right" src="https://zobj.net" alt="Heart sticker" />
+
+    <div class="badge">Tap Any Sticker Below</div>
+    <h1>Three Surprises For You</h1>
+    <p>Each penguin holds a different chapter for <strong>Tammu Didi</strong> & <strong>Aadi Bhaiya</strong>:</p>
 
     <div class="penguin-stage">
       <a href="memories.html" class="penguin-box">
-        <span class="penguin-sprite">🐧📸</span>
+        <img class="penguin-sticker" src="https://zobj.net" alt="Memories Penguin" />
         <span class="penguin-title">Our Photos</span>
-        <span class="penguin-pill">Page 1</span>
+        <span class="penguin-pill">📸 Gallery</span>
       </a>
 
       <a href="favorites.html" class="penguin-box">
-        <span class="penguin-sprite">🐧🎁</span>
-        <span class="penguin-title">Favorites</span>
-        <span class="penguin-pill">Page 2</span>
+        <img class="penguin-sticker" src="https://zobj.net" alt="Favorites Penguin" />
+        <span class="penguin-title">Hobbies</span>
+        <span class="penguin-pill">🎁 Likes</span>
       </a>
 
       <a href="letter.html" class="penguin-box">
-        <span class="penguin-sprite">🐧💌</span>
+        <img class="penguin-sticker" src="https://zobj.net" alt="Letter Penguin" />
         <span class="penguin-title">The Letter</span>
-        <span class="penguin-pill">Page 3</span>
+        <span class="penguin-pill">💌 Read</span>
       </a>
     </div>
 
-    <button class="btn" onclick="burstConfetti()">Celebrate Twin 20th! 🎉</button>
+    <button class="btn" onclick="burstConfetti()">Pop Confetti! 🎉</button>
   </section>
 
   <script src="script.js"></script>
