@@ -5,20 +5,18 @@ document.head.appendChild(confettiScript);
 
 function burstConfetti() {
   if (typeof confetti === 'function') {
-    // Left cannon
     confetti({
-      particleCount: 65,
+      particleCount: 75,
       angle: 60,
-      spread: 60,
-      origin: { x: 0, y: 0.7 },
+      spread: 65,
+      origin: { x: 0, y: 0.72 },
       colors: ['#e6396b', '#ffb703', '#ff758f', '#8338ec', '#ffbe0b']
     });
-    // Right cannon
     confetti({
-      particleCount: 65,
+      particleCount: 75,
       angle: 120,
-      spread: 60,
-      origin: { x: 1, y: 0.7 },
+      spread: 65,
+      origin: { x: 1, y: 0.72 },
       colors: ['#e6396b', '#ffb703', '#ff758f', '#8338ec', '#ffbe0b']
     });
   }
@@ -96,7 +94,7 @@ if (countdownEl) {
   setInterval(updateClock, 60000);
 }
 
-// 4. Word-by-Word Self-Writing Letter
+// 4. Word-by-Word Self-Writing Letter -> Auto-Jumps to Heart Tree Finale
 const typedEl = document.getElementById('typed-letter');
 if (typedEl) {
   const fullLetter = "Dear Tammu Didi & Aadi Bhaiya, Happy 20th Birthday! Turning 20 together on January 4 is such a huge milestone, and I feel so lucky to have the coolest twin duo as my older sister and brother. Thank you both for always guiding me, making me laugh endlessly, and having my back no matter what. May your 20s bring huge success, nonstop happiness, and every dream you wish for. Love you both forever! ❤️";
@@ -112,6 +110,10 @@ if (typedEl) {
       burstConfetti();
       const doneBox = document.getElementById('letter-done-actions');
       if (doneBox) doneBox.style.display = 'block';
+      // Automatically jump to the Heart Tree finale after 2.8 seconds
+      setTimeout(() => {
+        window.location.href = 'exit.html';
+      }, 2800);
     }
   }, 170);
 }
