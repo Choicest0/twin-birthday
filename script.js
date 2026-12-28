@@ -61,12 +61,10 @@ async function navigateSeamless(url, skipWelcome = false) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlText, 'text/html');
 
-    // Update page title & swap main content without touching <audio>
     document.title = doc.title;
     const currentMain = document.querySelector('main.container, section.container');
     const newMain = doc.querySelector('main.container');
 
-    // Copy any page-specific <style> blocks (like the Heart Tree CSS on exit.html)
     document.querySelectorAll('style[data-page-style]').forEach(s => s.remove());
     doc.querySelectorAll('head style').forEach(styleTag => {
       const clonedStyle = document.createElement('style');
@@ -77,7 +75,6 @@ async function navigateSeamless(url, skipWelcome = false) {
 
     if (currentMain && newMain) {
       currentMain.replaceWith(newMain);
-      // If returning to index.html hub, skip the welcome screen
       if (skipWelcome && document.getElementById('welcome-box') && document.getElementById('hub-box')) {
         document.getElementById('welcome-box').style.display = 'none';
         document.getElementById('hub-box').style.display = 'block';
@@ -87,12 +84,10 @@ async function navigateSeamless(url, skipWelcome = false) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     initPageFeatures();
   } catch (err) {
-    // Fallback to normal navigation if needed
     window.location.href = url;
   }
 }
 
-// Intercept clicks on internal links (memories.html, favorites.html, letter.html, exit.html, index.html)
 document.addEventListener('click', (e) => {
   const link = e.target.closest('a[href$=".html"]');
   if (!link) return;
@@ -102,7 +97,7 @@ document.addEventListener('click', (e) => {
   navigateSeamless(targetUrl, isReturningToHub);
 });
 
-// 4. Initialize Page-Specific Features (Countdown, Tabs, Letter Typing, Heart Tree)
+// 4. Initialize Page-Specific Features
 let typingInterval;
 
 function initPageFeatures() {
@@ -152,12 +147,13 @@ function initPageFeatures() {
     }, 170);
   }
 
-  // C. Heart Tree Finale Animation (exit.html)
+  // C. Heart Tree Finale Animation (exit.html) with Proper SVG Namespace
   const leavesGroup = document.getElementById('heart-leaves');
-  if (leavesGroup && leavesGroup.children.length === 0) {
+  if (leavesGroup) {
+    leavesGroup.innerHTML = '';
     const palette = ['#e6396b', '#ff4d6d', '#ff758f', '#ff8fa3', '#ffb703', '#c9184a'];
     const points = [];
-    for (let t = 0; t < Math.PI * 2; t += 0.14) {
+    for (let t = 0; t < Math.PI * 2; t += 0.13) {
       const hx = 16 * Math.pow(Math.sin(t), 3);
       const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
       [1.0, 0.72, 0.42].forEach((scale) => {
@@ -167,6 +163,7 @@ function initPageFeatures() {
         });
       });
     }
+    // Sort from bottom (largest Y) to top (smallest Y)
     points.sort((a, b) => b.y - a.y);
 
     points.forEach((pt, i) => {
@@ -190,11 +187,10 @@ function initPageFeatures() {
       const finalMsg = document.getElementById('final-message');
       if (finalMsg) finalMsg.classList.add('show');
       burstConfetti();
-    }, 4400);
+    }, 4300);
   }
 }
 
-// Global Tab & Hobby Helpers (so they work after seamless page swaps)
 window.openPhotoTab = function(tabId, btn) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -215,5 +211,4 @@ window.revealHobby = function(card, message) {
   burstConfetti();
 };
 
-// Run on initial load
 initPageFeatures();
