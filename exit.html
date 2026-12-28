@@ -3,36 +3,177 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cheers to 20! • Tammu Didi & Aadi Bhaiya 🥂</title>
+  <title>I Love You Forever • Tammu Didi & Aadi Bhaiya ❤️</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .tree-stage {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      height: 310px;
+      margin: 0.4rem auto 1rem;
+      background: linear-gradient(180deg, #fff5f8 0%, #fff8f3 82%, #e9f5db 100%);
+      border-radius: 26px;
+      border: 2px solid #ffccd5;
+      box-shadow: inset 0 0 25px rgba(230, 57, 107, 0.08);
+      overflow: hidden;
+    }
+    svg#heart-tree {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* Trunk & Heart-Shaped Stems Drawing Animation */
+    .stem {
+      fill: none;
+      stroke: #6f4e37;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawStem 1.9s ease-out forwards;
+    }
+    .s-trunk { animation-delay: 0.1s; }
+    .s-heart-left { animation-delay: 0.7s; }
+    .s-heart-right { animation-delay: 0.7s; }
+    .s-inner-l { animation-delay: 1.2s; }
+    .s-inner-r { animation-delay: 1.2s; }
+
+    @keyframes drawStem {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Heart Leaves Blooming From Bottom to Top */
+    .leaf-heart {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0);
+      opacity: 0;
+      animation: popLeaf 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes popLeaf {
+      to { transform: scale(1); opacity: 0.96; }
+    }
+
+    /* Final Love Message Reveal */
+    .final-message {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .final-message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .love-banner {
+      background: linear-gradient(135deg, #fff0f3, #ffe5ec);
+      border: 1.5px solid #ff758f;
+      border-radius: 18px;
+      padding: 0.85rem 1rem;
+      margin: 0.85rem 0 1.1rem;
+      font-weight: 800;
+      color: #c9184a;
+      font-size: 0.95rem;
+    }
+  </style>
 </head>
 <body>
-  <div id="particles" class="particles"></div>
-
   <audio id="bg-music" loop preload="auto">
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
   <button id="music-btn" class="music-bar" onclick="toggleMusic()">🎵 Play: Dil Tu Jaan Tu</button>
 
   <main class="container">
-    <div class="badge">✨ The Finale • Chapter 20 ✨</div>
-    <div style="font-size: 4.5rem; margin: 0.5rem 0;">🐧🎂🐧</div>
-    <h1>Here’s to Your 20s, Tammu Didi & Aadi Bhaiya!</h1>
-    <p>Thank you for being the best twin duo anyone could ever wish for. May every day of your 20th year bring new adventures, nonstop laughter, and endless happiness!</p>
-    
-    <div class="countdown" style="background: #fff0f5; border-color: #ff758f; color: #c9184a;">
-      💖 Happy 20th Birthday • January 4, 2027 💖
+    <div class="badge">Chapter 20 • Forever & Always</div>
+
+    <!-- Heart-Shaped Stems Tree -->
+    <div class="tree-stage">
+      <svg id="heart-tree" viewBox="0 0 320 300">
+        <!-- Soft Grass Mound -->
+        <ellipse cx="160" cy="292" rx="145" ry="18" fill="#b5e48c" />
+
+        <!-- Main Base Trunk -->
+        <path class="stem s-trunk" stroke-width="14" d="M160,288 L160,220" />
+
+        <!-- Left & Right Stems Curved Into a Giant Heart Shape -->
+        <path class="stem s-heart-left" stroke-width="9"
+              d="M160,222 C135,195 72,165 72,110 C72,62 125,52 160,92" />
+        <path class="stem s-heart-right" stroke-width="9"
+              d="M160,222 C185,195 248,165 248,110 C248,62 195,52 160,92" />
+
+        <!-- Inner Heart-Curved Twigs -->
+        <path class="stem s-inner-l" stroke-width="5.5"
+              d="M160,185 C135,165 108,140 112,108" />
+        <path class="stem s-inner-r" stroke-width="5.5"
+              d="M160,185 C185,165 212,140 208,108" />
+
+        <!-- Container for Bottom-to-Top Heart Leaves -->
+        <g id="heart-leaves"></g>
+      </svg>
     </div>
 
-    <button class="btn" onclick="burstConfetti()">Final Confetti Blast! 🎉</button>
-    <br>
-    <a href="index.html" class="btn btn-back">↺ Replay From Start</a>
+    <!-- Final Message Appears After the Heart Canopy Finishes Growing -->
+    <div id="final-message" class="final-message">
+      <h1>Happy 20th Birthday to You! 🎂</h1>
+      <div class="love-banner">
+        “I love you forever, my best brother and sister — Tammu Didi & Aadi Bhaiya.” ❤️
+      </div>
+      <p>No matter how many years pass, you two will always be my favorite people in the world.</p>
+      <button class="btn" onclick="burstConfetti()">Pop Confetti Again! 🎉</button>
+      <br>
+      <a href="index.html" class="btn btn-back">↺ Replay Surprise</a>
+    </div>
   </main>
 
   <script src="script.js"></script>
   <script>
-    // Trigger celebration burst as soon as the exit page opens
-    window.addEventListener('load', () => setTimeout(burstConfetti, 300));
+    const leavesGroup = document.getElementById('heart-leaves');
+    const palette = ['#e6396b', '#ff4d6d', '#ff758f', '#ff8fa3', '#ffb703', '#c9184a'];
+
+    // Generate points inside a mathematical Heart Curve, sorted from BOTTOM (high y) to TOP (low y)
+    const points = [];
+    for (let t = 0; t < Math.PI * 2; t += 0.14) {
+      // Parametric heart formula
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      
+      // Outer ring + inner layers so the whole heart fills up solidly
+      [1.0, 0.72, 0.42].forEach((scale) => {
+        points.push({
+          x: 160 + hx * 6.3 * scale + (Math.random() - 0.5) * 6,
+          y: 128 + hy * 6.1 * scale + (Math.random() - 0.5) * 6
+        });
+      });
+    }
+
+    // Sort from largest Y (bottom of the heart stems) to smallest Y (top of the heart)
+    points.sort((a, b) => b.y - a.y);
+
+    points.forEach((pt, i) => {
+      const size = 11 + (i % 4) * 2.5;
+      const color = palette[i % palette.length];
+      // Start blooming at 1.6s (right as stems finish) and climb upward over 2.6 seconds
+      const delay = (1.6 + (i / points.length) * 2.6).toFixed(2);
+
+      const heart = document.createElementNS('http://w3.org', 'path');
+      const d = `M ${pt.x} ${pt.y + size * 0.3}
+                 C ${pt.x} ${pt.y}, ${pt.x - size * 0.5} ${pt.y}, ${pt.x - size * 0.5} ${pt.y + size * 0.3}
+                 C ${pt.x - size * 0.5} ${pt.y + size * 0.65}, ${pt.x} ${pt.y + size * 0.9}, ${pt.x} ${pt.y + size}
+                 C ${pt.x} ${pt.y + size * 0.9}, ${pt.x + size * 0.5} ${pt.y + size * 0.65}, ${pt.x + size * 0.5} ${pt.y + size * 0.3}
+                 C ${pt.x + size * 0.5} ${pt.y}, ${pt.x} ${pt.y}, ${pt.x} ${pt.y + size * 0.3} Z`;
+
+      heart.setAttribute('d', d);
+      heart.setAttribute('fill', color);
+      heart.setAttribute('class', 'leaf-heart');
+      heart.style.animationDelay = `${delay}s`;
+      leavesGroup.appendChild(heart);
+    });
+
+    // Reveal the final "I love you forever, my best brother and sister" message + confetti burst
+    setTimeout(() => {
+      document.getElementById('final-message').classList.add('show');
+      burstConfetti();
+    }, 4400);
   </script>
 </body>
 </html>
