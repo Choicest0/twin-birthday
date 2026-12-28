@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Twin Favorites • Tammu Didi & Aadi Bhaiya 🎁</title>
+  <title>Hobbies & Favorites • Tammu Didi & Aadi Bhaiya 🎁</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -15,29 +15,71 @@
   <button id="music-btn" class="music-bar" onclick="toggleMusic()">🎵 Play: Dil Tu Jaan Tu</button>
 
   <main class="container">
-    <div class="badge">🐧🎁 Penguin #2 • Favorite Things</div>
-    <h2>Things You Both Love</h2>
-    <p>A little cheat-sheet of everything that makes Tammu Didi & Aadi Bhaiya iconic:</p>
+    <div class="badge">🐧🎁 Penguin #2 • Hobbies & Likes</div>
+    <h2>What They Love Most</h2>
+    <p>Switch between <strong>Tammu Didi</strong> & <strong>Aadi Bhaiya</strong> and tap each card to unlock their vibe:</p>
 
-    <div class="fav-list">
-      <div class="fav-item">
-        <h3>👑 Tammu Didi's Favorites</h3>
-        <p>Aesthetic pictures, late-night gossip, Their love, and always giving the best advice.</p>
+    <!-- Toggle Tabs for Sis vs Bro -->
+    <div class="tab-bar two-col">
+      <button class="tab-btn active" onclick="switchFavTab('fav-sis', this)">👑 Tammu Didi</button>
+      <button class="tab-btn" onclick="switchFavTab('fav-bro', this)">⚡ Aadi Bhaiya</button>
+    </div>
+
+    <!-- TAMMU DIDI'S HOBBIES & LIKES -->
+    <div id="fav-sis" class="tab-panel active">
+      <div class="hobby-grid">
+        <div class="hobby-card" onclick="revealHobby(this, 'Always clicking the best aesthetic pictures & reels!')">
+          <span class="hobby-emoji">📸</span>
+          <span class="hobby-title">Photography & Reels</span>
+          <p class="hobby-detail">Tap to reveal ✨</p>
+        </div>
+
+        <div class="hobby-card" onclick="revealHobby(this, 'Never says no to hot momos, cold coffee & midnight snacks!')">
+          <span class="hobby-emoji">🥟</span>
+          <span class="hobby-title">Momos & Coffee</span>
+          <p class="hobby-detail">Tap to reveal ✨</p>
+        </div>
+
+        <div class="hobby-card" onclick="revealHobby(this, 'Giving 10/10 life advice and listening to all my stories!')">
+          <span class="hobby-emoji">💬</span>
+          <span class="hobby-title">Late-Night Talks</span>
+          <p class="hobby-detail">Tap to reveal ✨</p>
+        </div>
+
+        <div class="hobby-card" onclick="revealHobby(this, 'Always dressed on point with the best playlist on repeat!')">
+          <span class="hobby-emoji">🎧</span>
+          <span class="hobby-title">Music & Style</span>
+          <p class="hobby-detail">Tap to reveal ✨</p>
+        </div>
       </div>
+    </div>
 
-      <div class="fav-item blue">
-        <h3>⚡ Aadi Bhaiya's Favorites</h3>
-        <p>Cracking jokes, vibing to great music, spontaneous plans, and being the coolest big brother.</p>
-      </div>
+    <!-- AADI BHAIYA'S HOBBIES & LIKES -->
+    <div id="fav-bro" class="tab-panel">
+      <div class="hobby-grid">
+        <div class="hobby-card blue" onclick="revealHobby(this, 'Turning every boring moment into a comedy show!')">
+          <span class="hobby-emoji">😂</span>
+          <span class="hobby-title">Non-Stop Jokes</span>
+          <p class="hobby-detail">Tap to reveal ✨</p>
+        </div>
 
-      <div class="fav-item">
-        <h3>👯‍♂️ Iconic Twin Moments</h3>
-        <p>Sharing the exact same birthday (January 4), telepathic glances, and teaming up to tease me!</p>
-      </div>
+        <div class="hobby-card blue" onclick="revealHobby(this, 'Always ready for spontaneous outings, drives & adventures!')">
+          <span class="hobby-emoji">🏍️</span>
+          <span class="hobby-title">Outings & Drives</span>
+          <p class="hobby-detail">Tap to reveal ✨</p>
+        </div>
 
-      <div class="fav-item blue">
-        <h3>🎟️ Birthday Treat Voucher</h3>
-        <p>Redeemable anytime for your favorite food treat on me—happy 20th!</p>
+        <div class="hobby-card blue" onclick="revealHobby(this, 'Gaming, sports & never backing down from a challenge!')">
+          <span class="hobby-emoji">🎮</span>
+          <span class="hobby-title">Gaming & Chill</span>
+          <p class="hobby-detail">Tap to reveal ✨</p>
+        </div>
+
+        <div class="hobby-card blue" onclick="revealHobby(this, 'Protecting me like a bodyguard while teasing me 24/7!')">
+          <span class="hobby-emoji">🛡️</span>
+          <span class="hobby-title">Best Big Bro</span>
+          <p class="hobby-detail">Tap to reveal ✨</p>
+        </div>
       </div>
     </div>
 
@@ -45,5 +87,19 @@
   </main>
 
   <script src="script.js"></script>
+  <script>
+    function switchFavTab(panelId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function revealHobby(card, message) {
+      card.classList.add('revealed');
+      card.querySelector('.hobby-detail').textContent = message;
+      burstConfetti();
+    }
+  </script>
 </body>
 </html>
